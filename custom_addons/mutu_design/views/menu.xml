@@ -1,0 +1,8 @@
+<odoo>
+  <record id="action_preview" model="ir.actions.act_url">
+    <field name="name">Ruang Desain — Pratinjau</field>
+    <field name="url">/mutu/preview</field>
+    <field name="target">self</field>
+  </record>
+  <menuitem id="menu_mutu" name="MUTU" sequence="30" web_icon="mutu_design,static/description/icon.png" groups="mutu_design.group_preview" action="action_preview"/>
+</odoo>

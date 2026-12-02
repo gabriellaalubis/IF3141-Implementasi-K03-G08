@@ -19,7 +19,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "${ODOO_PORT:-8069}:8069"
+      - "${ODOO_BIND:-127.0.0.1}:${ODOO_PORT:-8069}:8069"
     environment:
       HOST: db
       USER: ${POSTGRES_USER:?isi dulu di .env}
