@@ -1,8 +1,11 @@
 <odoo>
   <record id="action_preview" model="ir.actions.act_url">
-    <field name="name">Ruang Desain — Pratinjau</field>
-    <field name="url">/mutu/preview</field>
-    <field name="target">self</field>
+    <field name="name">Ruang Desain — Pratinjau</field><field name="url">/mutu/preview</field><field name="target">self</field>
   </record>
-  <menuitem id="menu_mutu" name="MUTU" sequence="30" web_icon="mutu_design,static/description/icon.png" groups="mutu_design.group_preview" action="action_preview"/>
+  <record id="action_live" model="ir.actions.act_url">
+    <field name="name">Ruang Desain</field><field name="url">/mutu</field><field name="target">self</field>
+  </record>
+  <menuitem id="menu_mutu" name="MUTU" sequence="30" web_icon="mutu_design,static/description/icon.png" groups="mutu_design.group_admin,mutu_design.group_customer,mutu_design.group_designer,mutu_design.group_manager,mutu_design.group_ceo,mutu_design.group_cfo,mutu_design.group_portal_owner,mutu_design.group_preview" action="action_live"/>
+  <menuitem id="menu_live" name="Ruang Desain" parent="menu_mutu" action="action_live" sequence="1" groups="mutu_design.group_admin,mutu_design.group_customer,mutu_design.group_designer,mutu_design.group_manager,mutu_design.group_ceo,mutu_design.group_cfo,mutu_design.group_portal_owner"/>
+  <menuitem id="menu_preview" name="Pratinjau UI (simulasi)" parent="menu_mutu" action="action_preview" sequence="99" groups="mutu_design.group_preview"/>
 </odoo>

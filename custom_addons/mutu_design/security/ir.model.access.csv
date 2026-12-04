@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_order_system,mutu.order system,model_mutu_order,base.group_system,1,0,0,0
+access_brief_system,mutu.brief system,model_mutu_brief,base.group_system,1,0,0,0
+access_reference_system,mutu.reference system,model_mutu_reference,base.group_system,1,0,0,0
+access_assignment_system,mutu.assignment system,model_mutu_assignment,base.group_system,1,0,0,0
+access_version_system,mutu.version system,model_mutu_version,base.group_system,1,0,0,0
+access_round_system,mutu.round system,model_mutu_round,base.group_system,1,0,0,0
+access_feedback_system,mutu.feedback system,model_mutu_feedback,base.group_system,1,0,0,0
+access_communication_system,mutu.communication system,model_mutu_communication,base.group_system,1,0,0,0
+access_audit_system,mutu.audit system,model_mutu_audit,base.group_system,1,0,0,0
+access_notification_system,mutu.notification system,model_mutu_notification,base.group_system,1,0,0,0
