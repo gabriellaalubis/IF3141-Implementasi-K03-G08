@@ -68,8 +68,23 @@ class IrHttp(models.AbstractModel):
             last=request.session.get('mutu_last_seen')
             now=time.time()
             if user.mutu_state!='active' or (last and now-last>=1800):
-                request.session.logout(keep_db=True)
+                # HTTP error handling must see the connected session to rotate its cookie.
+                if endpoint.routing.get('type')=='json':
+                    request.session.logout(keep_db=True)
+                    http.root.session_store.rotate(request.session,request.env)
                 raise http.SessionExpiredException('Sesi MUTU berakhir.')
             # No background polling in the live client; explicit requests renew inactivity.
             if request.httprequest.path!='/mutu/poll':
                 request.session['mutu_last_seen']=now
+    @classmethod
+    def _handle_error(cls,exception):
+        if isinstance(exception,http.SessionExpiredException) and isinstance(request.dispatcher,http.HttpDispatcher):
+            session=request.session; was_connected=session.uid is not None or session.should_rotate
+            session.logout(keep_db=True)
+            path=request.httprequest.path
+            response=request.redirect('/mutu/login') if path=='/mutu' or path.startswith('/mutu/') else request.redirect_query('/web/login',{'redirect':request.httprequest.full_path})
+            if was_connected:
+                http.root.session_store.rotate(session,request.env)
+                response.set_cookie('session_id',session.sid,max_age=http.get_session_max_inactivity(request.env),httponly=True)
+            return response
+        return super()._handle_error(exception)

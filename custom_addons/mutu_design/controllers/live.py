@@ -249,7 +249,9 @@ class Service:
             require(self.has('admin')); o=self.order(d['id']); email=o.customer_id.email; require(email,'Email pelanggan belum tersedia.'); existing=users.search([('login','=',email)],limit=1); require(not existing or (existing.partner_id==o.customer_id and existing.mutu_state=='pending' and existing.has_group('mutu_design.group_customer')),'Akun sudah terdaftar.'); token=secrets.token_urlsafe(32)
             u=existing or users.with_context(no_reset_password=True).create({'name':o.customer_id.name,'login':email,'partner_id':o.customer_id.id,'groups_id':[(6,0,[groups['customer'],request.env.ref('base.group_portal').id])],'password':secrets.token_urlsafe(40),'mutu_state':'pending','mutu_token_hash':hashlib.sha256(token.encode()).hexdigest(),'mutu_token_expires':fields.Datetime.now()+timedelta(hours=24)})
             if existing: u.write({'mutu_token_hash':hashlib.sha256(token.encode()).hexdigest(),'mutu_token_expires':fields.Datetime.now()+timedelta(hours=24)})
-            url=request.env['ir.config_parameter'].sudo().get_param('web.base.url','http://localhost:8069').rstrip('/')+'/mutu/activate?token='+quote(token)
+            config=request.env['ir.config_parameter'].sudo(); base_url=config.get_param('web.base.url','http://localhost:8069').rstrip('/'); origin=request.httprequest.host_url.rstrip('/')
+            if not config.get_param('web.base.url.freeze') and re.fullmatch(r'https?://(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?',base_url) and re.fullmatch(r'https?://(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?',origin): base_url=origin
+            url=base_url+'/mutu/activate?token='+quote(token)
             request.env['mail.mail'].sudo().create({'subject':'Aktivasi akun MUTU','body_html':'<p>Aktifkan akun melalui tautan berikut:</p><p><a href="'+html.escape(url,quote=True)+'">Aktifkan akun MUTU</a></p>','email_to':email})
             self.audit(o,'Undangan akun',before='pending' if existing else 'Belum terdaftar',after='Menunggu Aktivasi · '+email); return {'url':url}
         require(self.has('portal_owner')); approval=text(d,'approval')
